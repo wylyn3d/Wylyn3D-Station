@@ -10,7 +10,7 @@
 
 Une installation neuve a été réalisée et filmée le 28 novembre 2026. Les fonctions de pesée et NFC ont été validées sur le matériel de référence. Les autres configurations restent à qualifier.
 
-**Dépôt de diffusion en préparation. Aucun téléchargement d'installation n'est encore ouvert.**
+**Préversion expérimentale — installation neuve uniquement.**
 
 ## Fonctionnalités
 
@@ -36,7 +36,7 @@ Bambu Lab P1S est l'imprimante de référence. Vérifier l'alimentation, la pola
 
 ## Installation et téléchargement
 
-Le futur installateur complet R16.5.2 sera proposé dans les releases, séparément des modèles CAO V5 et des sources tierces correspondantes. Les fichiers présents dans ce dépôt sont des **sources de référence**, pas un installateur autonome : les binaires, archives scellées et manifestes d'exécution sont réservés à l'asset d'installation complet. Ne pas lancer les scripts extraits de ce dépôt comme s'il s'agissait du ZIP validé.
+La [page Releases](https://github.com/wylyn3d/Wylyn3D-Station/releases) est le point de téléchargement de l'installateur complet R16.5.2, des modèles CAO V5 et du paquet de sources du firmware. Les fichiers présents dans ce dépôt sont des **sources de référence**, pas un installateur autonome : les binaires, archives scellées et manifestes d'exécution sont réservés à l'asset d'installation complet. Ne pas lancer les scripts extraits de ce dépôt comme s'il s'agissait du ZIP validé.
 
 [Guide utilisateur R16.5.2](docs/INSTALLATION-R16_5_2.md). Installation neuve uniquement ; premier flash destructif, pas de migration.
 
@@ -46,7 +46,7 @@ Bambuddy, Bridge, Web, Gateway HTTPS, Station HTTP et proxy HTTPS Bambuddy. Web 
 
 ## CAO V5
 
-Les 13 pièces de cette révision n'ont pas été réimprimées ni validées en assemblage. Deux caches PN532 présentent des frontières de maillage ouvertes. Vérifier les dimensions, l'ajustement et le maillage avant fabrication. Les modèles seront fournis dans un asset séparé.
+Les 13 pièces de cette révision n'ont pas été réimprimées ni validées en assemblage. Deux caches PN532 présentent des frontières de maillage ouvertes. Vérifier les dimensions, l'ajustement et le maillage avant fabrication. Les modèles sont prévus dans un ZIP distinct de l'installateur.
 
 ## Sources et licences
 
@@ -55,7 +55,9 @@ Les 13 pièces de cette révision n'ont pas été réimprimées ni validées en 
 - [Versions et empreintes des outils](docs/VERROU-OUTILS-R14.json)
 - [Reconstruction du firmware et reliaison LGPL sans flash](docs/RECONSTRUIRE-R14-LINUX.md)
 
-Les sources de référence du firmware sont dans `firmware/`, celles du serveur dans `server/`, celles de l'assistant Windows dans `installer/windows/`. Les sources tierces correspondantes et la procédure de reconstruction doivent être disponibles avec le binaire avant sa diffusion. Le dépôt ne contient pas les images Docker.
+Les sources de référence du firmware sont dans `firmware/`, celles du serveur dans `server/`, celles de l'assistant Windows dans `installer/windows/`. Le paquet de sources du firmware et les instructions de reconstruction accompagnent la préversion. La reconstruction et la reliaison du core modifié ont été démontrées avec les outils officiels ; la provenance exhaustive du SDK précompilé et la version exacte d'esp_diagnostics ne sont pas établies. Le dépôt ne contient pas les images Docker.
+
+[Notes, empreintes SHA-256 et limites de la R16.5.2](docs/RELEASE-R16_5_2.md).
 
 Les créations logicielles originales Wylyn3D relèvent d'Apache-2.0, la documentation originale de CC BY 4.0 et la CAO originale de CERN-OHL-P-2.0. Les composants tiers gardent leurs licences, notamment Arduino-ESP32 (LGPL) et Bambuddy (AGPL). Voir les notices.
 
