@@ -53,6 +53,7 @@ Les 13 pièces de cette révision n'ont pas été réimprimées ni validées en 
 - [Licences et périmètre](LICENSES/README.md)
 - [Notices des composants tiers](THIRD_PARTY_NOTICES.md)
 - [Versions et empreintes des outils](docs/VERROU-OUTILS-R14.json)
+- [Reconstruction du firmware et reliaison LGPL sans flash](docs/RECONSTRUIRE-R14-LINUX.md)
 
 Les sources de référence du firmware sont dans `firmware/`, celles du serveur dans `server/`, celles de l'assistant Windows dans `installer/windows/`. Les sources tierces correspondantes et la procédure de reconstruction doivent être disponibles avec le binaire avant sa diffusion. Le dépôt ne contient pas les images Docker.
 
