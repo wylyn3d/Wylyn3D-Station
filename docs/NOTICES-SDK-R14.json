@@ -1,0 +1,90 @@
+{
+  "status": "Exact upstream notices; installed binary identities and file-specific exceptions remain to be checked.",
+  "idf_commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+  "notices": [
+    {
+      "repository": "espressif/esp32c3-bt-lib",
+      "commit": "0a08c4b32f3666003080b662a1a61794da24ff0f",
+      "source_path": "README.md",
+      "local_file": "LICENSES/FIRMWARE/ESP32-BT-README.txt",
+      "source_git_blob_sha1": "36e3ffec289af43fb5d83da5d1537aa4c9a2cd98"
+    },
+    {
+      "repository": "espressif/esp-coex-lib",
+      "commit": "79e618f033e926d134decc6d95bb1b1850bd032c",
+      "source_path": "README.md",
+      "local_file": "LICENSES/FIRMWARE/ESP-COEX-README.txt",
+      "source_git_blob_sha1": "dd34f3bddf22679f8b8723002b3d14bfbb9a45cb"
+    },
+    {
+      "repository": "espressif/esp-phy-lib",
+      "commit": "59c1234e929212aec0fdda75769b759951235536",
+      "source_path": "README.rst",
+      "local_file": "LICENSES/FIRMWARE/ESP-PHY-README.rst",
+      "source_git_blob_sha1": "bccbb94afe1b321722ee63cec012f707cccf08e5"
+    },
+    {
+      "repository": "espressif/esp32-wifi-lib",
+      "commit": "22bb3517b08760ed43b889013f8a122db0d46da0",
+      "source_path": "LICENSE",
+      "local_file": "LICENSES/FIRMWARE/ESP-RADIO-APACHE-2.0.txt",
+      "source_git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "repository": "espressif/esp-lwip",
+      "commit": "fd432e4ee2cfb7f7f1c7eb7227e0173412e7b84e",
+      "source_path": "COPYING",
+      "local_file": "LICENSES/FIRMWARE/LWIP-COPYING.txt",
+      "source_git_blob_sha1": "90465f592ceafc10f2e8d3374cf52d55a39d6cde"
+    },
+    {
+      "repository": "espressif/mbedtls",
+      "commit": "9d669eadb1955d348986b9280156710aaaadf79f",
+      "source_path": "LICENSE",
+      "local_file": "LICENSES/FIRMWARE/MBEDTLS-LICENSE.txt",
+      "source_git_blob_sha1": "776ac77eaf5a0da545f95ad7386b9954378fa8ae"
+    },
+    {
+      "repository": "DaveGamble/cJSON",
+      "commit": "b2890c8d76bbb64e710585ebc0a917196b9c67e7",
+      "source_path": "LICENSE",
+      "local_file": "LICENSES/FIRMWARE/CJSON-LICENSE.txt",
+      "source_git_blob_sha1": "78deb0406d713ab9730e3c2447be1abdbd70b9a2"
+    },
+    {
+      "repository": "protobuf-c/protobuf-c",
+      "commit": "abc67a11c6db271bedbb9f58be85d6f4e2ea8389",
+      "source_path": "LICENSE",
+      "local_file": "LICENSES/FIRMWARE/PROTOBUF-C-LICENSE.txt",
+      "source_git_blob_sha1": "c84ada6d02889703c44750ec95d04db7f5df0ca4"
+    },
+    {
+      "repository": "espressif/esp-idf",
+      "commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+      "source_path": "components/freertos/FreeRTOS-Kernel/LICENSE.md",
+      "local_file": "LICENSES/FIRMWARE/FREERTOS-LICENSE.txt",
+      "source_git_blob_sha1": "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4"
+    },
+    {
+      "repository": "espressif/esp-idf",
+      "commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+      "source_path": "components/newlib/COPYING.NEWLIB",
+      "local_file": "LICENSES/FIRMWARE/NEWLIB-COPYING.txt",
+      "source_git_blob_sha1": "86827de4bcecbe78b0ae77d1e381588f9d4effc7"
+    },
+    {
+      "repository": "espressif/esp-idf",
+      "commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+      "source_path": "components/wpa_supplicant/COPYING",
+      "local_file": "LICENSES/FIRMWARE/WPA-SUPPLICANT-COPYING.txt",
+      "source_git_blob_sha1": "7ca30301e28bd2a3e453a9ed58117bd9acbf0e1a"
+    },
+    {
+      "repository": "espressif/esp-idf",
+      "commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+      "source_path": "components/wpa_supplicant/README",
+      "local_file": "LICENSES/FIRMWARE/WPA-SUPPLICANT-README.txt",
+      "source_git_blob_sha1": "ce871f52841bb7d5af1a0bf110439843c66b1f60"
+    }
+  ]
+}

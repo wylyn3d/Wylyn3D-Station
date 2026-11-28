@@ -1,0 +1,142 @@
+{
+  "schema": "wylyn3d-private-firmware-third-party-v1",
+  "scope": "R14 + FIX14B2 firmware.bin in R16.5.2",
+  "date": "2026-11-28",
+  "status": "private-prepublication-not-a-legal-certification",
+  "reference_bin": {
+    "sha256": "17e0ce59bcd386ba8d1c77f4809220dc1fb71b7c8f9f805274c8a9b28f42225a",
+    "bytes": 1799104
+  },
+  "reconstruction_bin": {
+    "sha256": "ddf8ad1160d159bf6669c1065a8000be759b34f544e973a7989ab190db69b5f4",
+    "bytes": 1799104,
+    "differences": "74 bytes: 32 embedded ELF SHA, 9 datetime, 33 checksums; no remaining differences"
+  },
+  "core": [
+    {
+      "component": "Arduino-ESP32",
+      "version": "3.3.12",
+      "upstream": "https://github.com/espressif/arduino-esp32",
+      "commit": "94afccf35fb1e401facddbcf9e13bcf7c76a31d8",
+      "license": "LGPL-2.1; subcomponents may have distinct licenses",
+      "local_license": "LICENSES/LGPL-2.1-only.txt",
+      "evidence": "R14 original JSON + ELF/MAP and successful Windows reconstruction",
+      "redistribution": "source and practical modified-library rebuild/relink path required"
+    },
+    {
+      "component": "ESP-IDF",
+      "version": "5.5.5",
+      "upstream": "https://github.com/espressif/esp-idf",
+      "commit": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+      "license": "Apache-2.0 principal; notices spécifiques de sous-composants selon docs/en/COPYRIGHT.rst du tag v5.5.5",
+      "evidence": "ESP32 core official release, ELF markers",
+      "redistribution": "Check exact linked components and exceptions; Espressif Wi-Fi precompiled libraries separately documented as Apache-2.0"
+    }
+  ],
+  "libraries": [
+    {
+      "component": "LVGL",
+      "version_on_windows": "9.6.0",
+      "version_historical_proven": false,
+      "upstream": "https://github.com/lvgl/lvgl",
+      "tag": "v9.6.0",
+      "commit": "80ca777e37a2b176770726a02e07a6fb79ef0b39",
+      "license": "MIT",
+      "local_license": "LICENSES/FIRMWARE/lvgl-v9.6.0-LICENCE.txt",
+      "upstream_license_path": "LICENCE.txt",
+      "license_git_blob_sha1": "690d2dfd7e97ca8e06535a496761c5e81aece439",
+      "evidence": "MAP linked; Windows locally 9.6.0; rebuild code machine matches"
+    },
+    {
+      "component": "Arduino_GFX",
+      "version_on_windows": "1.6.8",
+      "version_historical_proven": false,
+      "upstream": "https://github.com/moononournation/Arduino_GFX",
+      "tag": "v1.6.8",
+      "commit": "2685a776495be1f9eaf8c572cf876469bcc56585",
+      "license": "BSD-2-Clause-like per upstream license.txt; preserve original copyright notice",
+      "local_license": "LICENSES/FIRMWARE/Arduino_GFX-v1.6.8-license.txt",
+      "upstream_license_path": "license.txt",
+      "license_git_blob_sha1": "7492e93a134119acae08098a6f7fe1e81d1b3122",
+      "evidence": "MAP linked; Windows locally 1.6.8; rebuild code machine matches"
+    },
+    {
+      "component": "TCA9554",
+      "version_on_windows": "0.1.3",
+      "version_historical_proven": false,
+      "upstream": "https://github.com/RobTillaart/TCA9554",
+      "tag": "0.1.3",
+      "commit": "250324cf14235dd72ce004ec2d418d75d42f4a02",
+      "license": "MIT",
+      "local_license": "LICENSES/FIRMWARE/TCA9554-0.1.3-LICENSE.txt",
+      "upstream_license_path": "LICENSE",
+      "license_git_blob_sha1": "a1676405d2130d8c29100b0a66930819e11aca76",
+      "evidence": "MAP linked; Windows locally 0.1.3; rebuild code machine matches"
+    },
+    {
+      "component": "esp_lcd_touch_axs15231b",
+      "version_on_windows": "not-declared",
+      "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.5B",
+      "commit": "3698bcafe6f6b331e45cd8a0d9d350ccc4e4f749",
+      "path": "examples/arduino/libraries/esp_lcd_touch_axs15231b/",
+      "license": "Apache-2.0 as root project LICENSE; no separate header notices",
+      "evidence": "both Windows file SHA256 exactly match official upstream after converting LF to CRLF",
+      "files": [
+        {
+          "name": "esp_lcd_touch_axs15231b.h",
+          "local_crlf_sha256": "4c8bd883bd289191fd882e80b6c8b75f74103135d1c75fb7e7ab4bab80863faf",
+          "upstream_lf_sha256": "df246911bafb40c9d87d26e68802804b8663edee4d415bfaa42b72346eca09f5"
+        },
+        {
+          "name": "esp_lcd_touch_axs15231b.cpp",
+          "local_crlf_sha256": "531f0f651cf9002ddc5c74a9a91207523d27708aa920f7ddc98cde6b3218c878",
+          "upstream_lf_sha256": "26890fc5f5e8ab114641d9c6b22d17902294e8f0e938a6b8ffb3e9483b5e040e"
+        }
+      ]
+    },
+    {
+      "component": "ES8311",
+      "version_on_windows": "application source copy",
+      "upstream": "Espressif Systems",
+      "license": "Apache-2.0 SPDX in es8311.cpp/es8311.h",
+      "local_license": "LICENSE",
+      "evidence": "original copyright headers remain in the 64 application source files"
+    }
+  ],
+  "linker_caveat": "Historical MAP has 64 SDK/toolchain archives with nonzero allocated sections at runtime addresses. Helix MP3 appears as a LOAD input but no nonzero runtime-section of that archive is allocated. Other ESP-IDF/toolchain component license notices must be verified individually; no blanket license inference.",
+  "notices_review": "Individual official license texts are vendored only for library texts, not the complete third-party sources; this alone is not sufficient to satisfy LGPL.",
+  "original_source_notices": [
+    {
+      "component": "ESP-IDF",
+      "tag": "v5.5.5",
+      "path": "docs/en/COPYRIGHT.rst",
+      "local_file": "LICENSES/FIRMWARE/ESP-IDF-v5.5.5-COPYRIGHT.rst",
+      "source_git_blob_sha1": "bf9ad5fad3c032ee522c3c1545ed113c2ac05a41",
+      "provenance": "https://github.com/espressif/esp-idf/blob/v5.5.5/docs/en/COPYRIGHT.rst"
+    },
+    {
+      "component": "Espressif Wi-Fi binary library licensing statement",
+      "commit": "4106ca55b77810f8cd91a963e712996912233744",
+      "path": "README.rst",
+      "local_file": "LICENSES/FIRMWARE/ESP32-WIFI-BINARY-README.rst",
+      "source_git_blob_sha1": "68b0668bf06c13ca796f6ddb528c63f103c9fb3a",
+      "license": "Apache-2.0 per Espressif source README",
+      "provenance": "https://github.com/espressif/esp32-wifi-lib/blob/4106ca55b77810f8cd91a963e712996912233744/README.rst"
+    }
+  ],
+  "lvgl_configuration": {
+    "path": "firmware/config/lv_conf.h",
+    "bytes": 74897,
+    "sha256": "f0a7e2b1aafb5151ad883c5e96160b097986f0dbe08e2f627b25124d3aa077c9",
+    "git_blob_sha1": "475fe3c4f5a76701cb5d33dd9d648cfccf05c32e",
+    "upstream_template": "https://github.com/lvgl/lvgl/blob/80ca777e37a2b176770726a02e07a6fb79ef0b39/lv_conf_template.h",
+    "upstream_git_blob_sha1": "20cae19b164c7ab268cec75370588e2d41e37444",
+    "changes": [
+      "Enable content",
+      "LV_FONT_MONTSERRAT_16=1",
+      "LV_FONT_MONTSERRAT_30=1"
+    ],
+    "license": "MIT (LVGL original template and copyright notices)",
+    "evidence": "Two local P28J-R5-FROZEN copies have identical SHA256; uploaded configuration byte-identical to upstream template with only three changes. Actual historical R14 build usage not yet independently established."
+  }
+}

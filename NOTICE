@@ -1,0 +1,23 @@
+Wylyn3D Station — notices et attributions
+
+Copyright © 2026 Wylyn3D — pour les contributions originales à Wylyn3D Station uniquement.
+
+Le logiciel original Wylyn3D est placé sous Apache License, Version 2.0, selon son périmètre décrit dans LICENSES/README.md.
+La conception matérielle originale publiée par Wylyn3D et la documentation originale sont régies par des licences distinctes décrites au même endroit.
+
+Cette attribution ne concerne pas les œuvres, bibliothèques, micrologiciels, projets, images, modèles ou composants réalisés par des tiers. Ceux-ci restent la propriété intellectuelle de leurs auteurs et sont soumis à leurs licences propres.
+
+Remerciement et inspiration reconnue : TigerScale V3 — TigerTag Project.
+https://github.com/TigerTag-Project/Tiger-Scale-V3
+Wylyn3D Station est un projet distinct, non affilié ni approuvé par le TigerTag Project.
+Le nom et les signes TigerScale / TigerTag / Tiger Studio ne sont pas revendiqués.
+
+Bambuddy — maziggy et contributeurs : https://github.com/maziggy/bambuddy — AGPL-3.0.
+Arduino-ESP32 — Espressif et contributeurs : https://github.com/espressif/arduino-esp32 — voir licences du composant.
+LVGL — LVGL et contributeurs : https://github.com/lvgl/lvgl — voir les notices de la version distribuée.
+ES8311 — pilotes Espressif : leurs en-têtes copyright / Apache-2.0 d'origine doivent rester présents.
+
+Le présent avis n'est pas un inventaire exhaustif des dépendances de la distribution. Vérifier leurs versions et licences effectives avant toute publication publique.
+Voir THIRD_PARTY_NOTICES.md et LICENSES/README.md.
+
+Important : les 3MF V5 n'ont pas été réimprimés ni assemblés pour validation. Leur utilisation est expérimentale, en connaissance de cause ; ils ne bénéficient d'aucune garantie de montage ou d'imprimabilité.

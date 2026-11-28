@@ -1,0 +1,43 @@
+{
+  "status": "Original notices for managed components and GCC runtime; not a full legal certification.",
+  "compiler_release": "esp-14.2.0_20260121",
+  "gcc_runtime_exception_confirmed_in_official_compiler_package": true,
+  "diagnostics_version": "1.3.3 and 1.3.4 have identical public headers and license; exact binary version unresolved",
+  "notices": [
+    {
+      "repository": "espressif/gcc",
+      "commit": "31cc3830ae24a75e7da1628bdfb07e766fd3ebd1",
+      "source_path": "COPYING3",
+      "local_file": "LICENSES/FIRMWARE/GCC-GPL-3.0.txt",
+      "source_git_blob_sha1": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+    },
+    {
+      "repository": "espressif/gcc",
+      "commit": "31cc3830ae24a75e7da1628bdfb07e766fd3ebd1",
+      "source_path": "COPYING.RUNTIME",
+      "local_file": "LICENSES/FIRMWARE/GCC-RUNTIME-EXCEPTION-3.1.txt",
+      "source_git_blob_sha1": "e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9"
+    },
+    {
+      "repository": "espressif/gcc",
+      "commit": "31cc3830ae24a75e7da1628bdfb07e766fd3ebd1",
+      "source_path": "libstdc++-v3/include/pstl/LICENSE.txt",
+      "local_file": "LICENSES/FIRMWARE/GCC-PSTL-LICENSE.txt",
+      "source_git_blob_sha1": "9eda544c8a810a6b93f55aa4cf436324abec9372"
+    },
+    {
+      "repository": "espressif/idf-extra-components",
+      "commit": "ce7246d167afd522bb7af570edff22e0e163a091",
+      "source_path": "network_provisioning/LICENSE",
+      "local_file": "LICENSES/FIRMWARE/NETWORK-PROVISIONING-1.0.2-LICENSE.txt",
+      "source_git_blob_sha1": "d613ddc8f2a495d05825556f1b075914d75b9ca1"
+    },
+    {
+      "repository": "espressif/esp-insights",
+      "commit": "e27601045e900786333a6c23ebfaf8b18925fa24",
+      "source_path": "components/esp_diagnostics/LICENSE",
+      "local_file": "LICENSES/FIRMWARE/ESP-DIAGNOSTICS-LICENSE.txt",
+      "source_git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    }
+  ]
+}

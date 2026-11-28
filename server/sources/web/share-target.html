@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5c">
+  <title>Envoyer vers Wylyn3D</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f4f6f8;
+      color: #17212b;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+    code { word-break: break-all; }
+    .error {
+      border-left: 4px solid #b42318;
+      padding-left: 14px;
+    }
+    a { color: #123b5c; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Wylyn3D</h1>
+  <p id="status">Réception du partage…</p>
+  <div id="details"></div>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const params = new URLSearchParams(location.search);
+  const values = [
+    params.get("url") || "",
+    params.get("text") || "",
+    params.get("title") || ""
+  ];
+
+  const combined = values.join("\n");
+
+  function cleanCandidate(value) {
+    return String(value || "")
+      .trim()
+      .replace(/[),.;!?]+$/g, "");
+  }
+
+  function isMakerWorld(value) {
+    try {
+      const parsed = new URL(value);
+      const host = parsed.hostname.toLowerCase();
+      return host === "makerworld.com" || host.endsWith(".makerworld.com");
+    }
+    catch (_) {
+      return false;
+    }
+  }
+
+  let candidate = "";
+
+  for (const value of values) {
+    const cleaned = cleanCandidate(value);
+    if (isMakerWorld(cleaned)) {
+      candidate = cleaned;
+      break;
+    }
+  }
+
+  if (!candidate) {
+    const match = combined.match(
+      /https?:\/\/(?:[a-z0-9-]+\.)?makerworld\.com\/[^\s<>"']+/i
+    );
+    if (match) {
+      candidate = cleanCandidate(match[0]);
+    }
+  }
+
+  if (candidate) {
+    document.getElementById("status").textContent =
+      "Lien MakerWorld reçu. Ouverture de Wylyn3D…";
+
+    location.replace(
+      "/?makerworld_share=" + encodeURIComponent(candidate)
+    );
+    return;
+  }
+
+  document.getElementById("status").innerHTML =
+    '<span class="error">Aucun lien MakerWorld exploitable n’a été trouvé.</span>';
+
+  document.getElementById("details").innerHTML =
+    "<p>Contenu reçu :</p><code></code><p><a href='/'>Ouvrir Wylyn3D</a></p>";
+
+  document.querySelector("code").textContent = combined || "(vide)";
+})();
+</script>
+</body>
+</html>
+

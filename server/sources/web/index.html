@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+  <title>Wylyn3D Station</title>
+  <link rel="stylesheet" href="/styles.css?v=p24c-20261026">
+
+  <!-- WYLYN3D_SPOOL_CARD_CSS_V1 -->
+  <link rel="stylesheet" href="/spool_page.css">
+
+  <!-- WYLYN3D_PWA_SHARE_TARGET_V1 -->
+  <meta name="theme-color" content="#123b5c">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- WYLYN3D_APP_TABS_CSS_V1 -->
+  <link rel="stylesheet" href="/tabs.css?v=p22a-20261025">
+  <!-- W3 WEB AUTH PHASE 5A : compte Web separe du jeton ESP32 -->
+  <link rel="stylesheet" href="/web_auth.css?v=phase5b-20261020">
+  <link rel="stylesheet" href="/station_pairing.css?v=phase5d-20261020">
+  <link rel="stylesheet" href="/session_prompt.css?v=20261021">
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Wylyn<span>3D</span> Station</h1>
+      <p>Balance, NFC et inventaire Bambuddy</p>
+    </div>
+
+    <div class="connection-area">
+      <span id="bridgeStatus" class="badge warning">
+        Passerelle…
+      </span>
+
+      <span id="bambuddyStatus" class="badge warning">
+        Bambuddy…
+      </span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- W3 1.8.79 : lecture informative uniquement, jamais pour Bambuddy/NFC. -->
+    <section class="card balance-card" id="liveScaleCard">
+      <div class="card-title">
+        <h2>Balance U177 · en direct</h2>
+        <span id="liveScaleBadge" class="badge neutral">En attente</span>
+      </div>
+      <div class="weight">
+        <span id="liveScaleWeight">—</span>
+        <small>g</small>
+      </div>
+      <p class="hint" id="liveScaleDetails">En attente du Waveshare…</p>
+      <p class="hint">Affichage uniquement : aucun stock Bambuddy ni tag NFC modifié.</p>
+    </section>
+
+    <section class="card creation-card">
+      <div class="card-title">
+        <div>
+          <h2>Créer une nouvelle bobine</h2>
+          <p class="section-subtitle">
+            Depuis PC ou smartphone, crée une fiche Bambuddy sans tags.
+            Les tags physiques seront attribués ensuite sur le Waveshare.
+          </p>
+        </div>
+
+        <span id="createStatus" class="badge neutral">
+          Prête
+        </span>
+      </div>
+
+      <form id="quickSpoolForm" class="creation-grid">
+        <div class="w3-facet-field" data-facet-field="createMaterial">
+          <label for="createMaterial">Matière</label>
+          <input id="createMaterial" type="text" placeholder="PLA, PETG, ASA… ou vide"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list"
+                 aria-controls="createMaterialChoices" aria-expanded="false" />
+          <div id="createMaterialChoices" class="w3-facet-choices" role="listbox" aria-label="Suggestions Matière" hidden></div>
+        </div>
+        <div class="w3-facet-field" data-facet-field="createSubtype">
+          <label for="createSubtype">Variante</label>
+          <input id="createSubtype" type="text" placeholder="Matte, High Speed, Silk…"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list"
+                 aria-controls="createSubtypeChoices" aria-expanded="false" />
+          <div id="createSubtypeChoices" class="w3-facet-choices" role="listbox" aria-label="Suggestions Variante" hidden></div>
+        </div>
+        <div class="w3-facet-field" data-facet-field="createBrand">
+          <label for="createBrand">Marque</label>
+          <input id="createBrand" type="text" placeholder="SUNLU, Bambu Lab…"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list"
+                 aria-controls="createBrandChoices" aria-expanded="false" />
+          <div id="createBrandChoices" class="w3-facet-choices" role="listbox" aria-label="Suggestions Marque" hidden></div>
+        </div>
+        <div class="w3-facet-field" data-facet-field="createColor">
+          <label for="createColor">Nom de la couleur</label>
+          <input id="createColor" type="text" placeholder="Sakura Pink, Noir…"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list"
+                 aria-controls="createColorChoices" aria-expanded="false" />
+          <div id="createColorChoices" class="w3-facet-choices" role="listbox" aria-label="Suggestions Nom de la couleur" hidden></div>
+        </div>
+        <p id="w3FacetNotice" class="hint" aria-live="polite">Les suggestions s'adaptent aux combinaisons connues. La saisie libre reste possible.</p>
+
+        <label>
+          Couleur exacte
+          <div class="color-exact-row">
+            <input
+              id="createColorPicker"
+              type="color"
+              value="#808080"
+              title="Choisir visuellement la couleur"
+            >
+
+            <input
+              id="createHex"
+              type="text"
+              maxlength="9"
+              placeholder="#RRGGBB"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+
+          <small>
+            Facultatif. Exemple : #E8AFCF
+          </small>
+        </label>
+
+        <label>
+          Poids nominal du filament
+          <div class="input-unit">
+            <input
+              id="createNominal"
+              type="number"
+              min="1"
+              max="10000"
+              step="1"
+              value="1000"
+            >
+            <span>g</span>
+          </div>
+        </label>
+
+        <!-- W3_P24B_CORE_CATALOG_20261026 -->
+        <div class="wide-field w3-p24b-core-picker">
+          <label for="createCoreCatalogSearch">Modèle de bobine vide (catalogue Bambuddy)</label>
+          <div class="w3-p24b-core-controls">
+            <!-- W3_P24C_SEARCHABLE_TARES_20261026 -->
+            <div class="w3-p24c-search-area">
+              <input id="createCoreCatalogSearch" type="search" placeholder="Rechercher un modèle (ex. Bambu, carton…)"
+                aria-label="Rechercher une bobine vide dans Bambuddy" role="combobox"
+                aria-autocomplete="list" aria-expanded="false" aria-controls="createCoreCatalogResults"
+                autocomplete="off" autocapitalize="off" spellcheck="false">
+              <div id="createCoreCatalogResults" class="w3-p24c-search-results"
+                role="listbox" aria-label="Modèles de bobines vides correspondants" hidden></div>
+              <select id="createCoreCatalog" class="w3-p24c-native" tabindex="-1" aria-hidden="true"
+                aria-describedby="createCoreCatalogStatus" hidden>
+                <option value="">Valeur personnalisée / saisie manuelle</option>
+              </select>
+            </div>
+            <button type="button" class="secondary" id="createCoreCatalogRefresh" aria-label="Actualiser le catalogue des bobines vides">Actualiser</button>
+          </div>
+          <small id="createCoreCatalogStatus" role="status" aria-live="polite">Catalogue facultatif ; la saisie manuelle reste possible.</small>
+        </div>
+
+        <label>
+          Poids de la bobine vide
+          <div class="input-unit">
+            <input
+              id="createCore"
+              type="number"
+              min="0"
+              max="5000"
+              step="1"
+              value="250"
+            >
+            <span>g</span>
+          </div>
+        </label>
+
+        <label class="wide-field">
+          Profil de filament du slicer
+          <input
+            id="createSlicerProfile"
+            type="text"
+            placeholder="Facultatif"
+          >
+        </label>
+
+        <label class="wide-field">
+          Emplacement de stockage
+          <input
+            id="createStorage"
+            type="text"
+            placeholder="Étagère A, tiroir 2…"
+          >
+        </label>
+
+        <label class="wide-field">
+          Note
+          <input
+            id="createNote"
+            type="text"
+            placeholder="Informations facultatives"
+          >
+        </label>
+
+        <label class="station-weight-option wide-field">
+          <input
+            id="createUseStationWeight"
+            type="checkbox"
+          >
+          Reprendre la mesure réelle U177 (récente et stable)
+        </label>
+
+        <label id="manualGrossLabel" class="wide-field hidden-field">
+          Poids brut saisi manuellement (facultatif)
+          <div class="input-unit">
+            <input
+              id="createGross"
+              type="number"
+              min="0"
+              max="100000"
+              step="0.1"
+            >
+            <span>g</span>
+          </div>
+        </label>
+
+        <div class="create-preview wide-field">
+          <div>
+            <span>Poids brut</span>
+            <strong id="previewGross">—</strong>
+          </div>
+
+          <div>
+            <span>Filament estimé</span>
+            <strong id="previewRemaining">—</strong>
+          </div>
+
+          <div>
+            <span>Déjà consommé</span>
+            <strong id="previewUsed">—</strong>
+          </div>
+
+          <div>
+            <span>Association NFC</span>
+            <strong id="previewTags">Sur Waveshare, plus tard</strong>
+          </div>
+        </div>
+
+        <p class="hint wide-field">W3_P22_WEB_STATES_20261025 : sans poids saisi, la bobine sera « À peser » dans W3D et devra être pesée sur le Waveshare avant NFC. Aucun tag n'est encodé ici.</p>
+        <button
+          id="createSpoolButton"
+          type="submit"
+          class="large-button wide-field"
+        >
+          Créer la bobine dans Bambuddy
+        </button>
+
+      </form>
+      <div id="w3-created-spool-destinations" class="w3-destinations" hidden>
+        <h3>Destination de la bobine créée</h3>
+        <p data-w3-destination="status" role="status">Stock par défaut.</p>
+        <div class="w3-destination-actions">
+          <button type="button" data-w3-apply="stock">Stock</button>
+          <button type="button" data-w3-apply="external">Support extérieur</button>
+        </div>
+        <label>Imprimante <select data-w3-destination="printer"><option value="">Choisir une imprimante</option></select></label>
+        <label>Slot AMS <select data-w3-destination="slot"><option value="">Choisir un slot</option></select></label>
+        <button type="button" data-w3-apply="ams">Affecter au slot AMS</button>
+        <p class="hint">Affectation d'inventaire uniquement, aucun chargement physique.</p>
+      </div>
+    </section>
+
+    <section class="card w3-bambuddy-board" id="w3BambuddyPanel" data-wylyn-tab="bambuddy">
+      <div class="card-title"><h2>Inventaire Bambuddy</h2><button type="button" id="w3BamRefresh" class="secondary small">Actualiser</button></div>
+      <p class="hint" id="w3BamStatus">Chargement des bobines…</p>
+      <div class="w3-bam-metrics">
+        <article><span>Bobines actives</span><strong id="w3BamCount">—</strong></article>
+        <article><span>Filament restant</span><strong id="w3BamWeight">—</strong></article>
+        <article><span>Stock faible (&lt; 200 g)</span><strong id="w3BamLow">—</strong></article>
+        <article><span>Sans paire NFC</span><strong id="w3BamNoTags">—</strong></article>
+        <article><span>À peser</span><strong id="w3BamPending">—</strong></article>
+      </div>
+      <label class="w3-bam-search">Rechercher une bobine
+        <input id="w3BamSearch" type="search" placeholder="Marque, matière, couleur, numéro…" autocomplete="off">
+      </label>
+      <label class="w3-bam-search">Afficher
+        <select id="w3BamFilter"><option value="all">Toutes les bobines actives</option><option value="low">Stock faible</option><option value="untagged">Sans paire NFC</option><option value="prepared">À peser</option><option value="weighed">Pesée validée</option><option value="encoded">NFC encodé</option></select>
+      </label>
+      <div id="w3BamList" class="w3-bam-list" aria-live="polite"></div>
+      <div class="w3-bam-actions">
+        <button type="button" id="w3BamCreate" class="secondary">Créer une bobine W3D</button>
+        <button type="button" id="w3BamOpen" class="secondary">Ouvrir Bambuddy complet ↗</button>
+      </div>
+      <p class="hint">Consultation Bambuddy + étapes de préparation P21D. Une bobine « À peser » n'est pas encore un poids mesuré.</p>
+    </section>
+
+    <section class="card queue-card">
+      <div class="card-title">
+        <h2>File d’impression</h2>
+
+        <button
+          id="refreshQueue"
+          class="small secondary"
+        >
+          Actualiser
+        </button>
+      </div>
+
+      <div id="queueList" class="queue-list">
+        Chargement…
+      </div>
+    </section>
+
+    <!-- WYLYN3D_PRINT_HISTORY_READONLY_UI_V1_0_1 -->
+    <!-- WYLYN3D_PRINT_HISTORY_AMS_PREFLIGHT_UI_V2_READONLY -->
+    <section id="printHistoryPanel" class="card history-card">
+      <div class="history-heading">
+        <div>
+          <div class="history-kicker">Bibliothèque locale</div>
+          <h2>Historique des impressions</h2>
+          <p>Recherche, détails et pré-vol. La relance reste verrouillée dans cette V1.</p>
+        </div>
+        <span class="history-readonly-badge">AMS V2.4 · BACKUP NATIF · READONLY</span>
+      </div>
+
+      <div class="history-toolbar">
+        <label class="history-search-wrap" for="historySearch">
+          <span>Rechercher</span>
+          <input id="historySearch" type="search" autocomplete="off" placeholder="Nom, fichier, designer, matériau…">
+        </label>
+        <div class="history-filter-row">
+          <button type="button" class="history-filter active" data-history-filter="all">Tous</button>
+          <button type="button" class="history-filter" data-history-filter="favorites">★ Favoris</button>
+          <button type="button" id="historyRefresh" class="history-filter">Actualiser</button>
+        </div>
+      </div>
+
+      <div id="historySummary" class="history-summary">Chargement…</div>
+      <div id="historyGrid" class="history-grid"><div class="history-empty">Chargement…</div></div>
+      <div class="history-more-row">
+        <button id="historyLoadMore" type="button" class="history-load-more" hidden>Charger plus</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div
+    id="message"
+    class="message hidden"
+  ></div>
+
+  <footer>
+    <span id="lastUpdate">
+      Aucune donnée reçue
+    </span>
+  </footer>
+
+
+  <!-- WYLYN3D_MOBILE_MAKERWORLD_UI_V1 -->
+  <section
+    id="makerworldMobilePanel"
+    class="mw-panel"
+  >
+    <div class="mw-panel-header">
+      <div>
+        <div class="mw-kicker">
+          Compagnon mobile
+        </div>
+
+        <h2>MakerWorld</h2>
+      </div>
+
+      <span
+        id="makerworldStatus"
+        class="mw-status mw-status-wait"
+      >
+        Vérification…
+      </span>
+    </div>
+
+    <p class="mw-description">
+      Ouvre MakerWorld, copie ou partage le lien d’un
+      modèle, puis analyse-le dans Wylyn3D.
+    </p>
+
+    <a
+      class="mw-secondary-button"
+      href="https://makerworld.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ouvrir MakerWorld
+    </a>
+
+    <label
+      class="mw-label"
+      for="makerworldUrl"
+    >
+      Lien MakerWorld
+    </label>
+
+    <div class="mw-action-row">
+      <input
+        id="makerworldUrl"
+        class="mw-url-input"
+        type="url"
+        inputmode="url"
+        autocomplete="off"
+        placeholder="https://makerworld.com/models/..."
+      >
+
+      <button
+        id="makerworldResolveButton"
+        class="mw-primary-button"
+        type="button"
+      >
+        Analyser
+      </button>
+    </div>
+
+    <p class="mw-safety-note">
+      Cette étape analyse seulement le lien.
+      Aucun fichier ne sera téléchargé ou imprimé.
+    </p>
+
+    <div
+      id="makerworldResult"
+      class="mw-result mw-hidden"
+    ></div>
+
+    <div class="mw-info-grid">
+      <article class="mw-info-card">
+        <h3>Pipeline disponible</h3>
+
+        <div id="makerworldPipelines">
+          Chargement…
+        </div>
+      </article>
+
+      <article class="mw-info-card">
+        <h3>Imports récents</h3>
+
+        <div id="makerworldRecentImports">
+          Chargement…
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div id="historyModal" class="history-modal" aria-hidden="true">
+    <div class="history-modal-backdrop" data-history-close></div>
+    <article class="history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyDialogTitle">
+      <button type="button" class="history-close" data-history-close aria-label="Fermer">×</button>
+      <div id="historyDialogContent">Chargement…</div>
+    </article>
+  </div>
+
+  <script src="/web_auth_fetch.js?v=phase5b-20261020"></script>
+  <script src="/r16_create_guard.js?v=p28j-r16-20261112"></script>
+  <script src="/app.js?v=p28j-r16-20261112"></script>
+  <script src="/makerworld_import.js"></script>
+  <script src="/pipeline_eligibility.js"></script>
+<script src="/makerworld_go.js?v=printer-target-safe-20261020"></script>
+  <script src="/queue_manager.js?v=printer-target-safe-20261020"></script>
+  <script src="/archive_manager.js?v=archive-multiselect-v1-20260819-205622"></script>
+  <script src="/history_status_filters.js?v=history-status-filters-v1-20260820-110501"></script>
+
+  <!-- WYLYN3D_SPOOL_CARD_JS_V1 -->
+  <script src="/spool_page.js"></script>
+
+  <!-- WYLYN3D_PWA_SHARE_TARGET_SCRIPTS_V1 -->
+  
+  <!-- W3_P22A_MOBILE_PRINT_TOOLS_TOGGLE_20261025: cache-busting tabs.js et tabs.css -->
+  <!-- WYLYN3D_APP_TABS_JS_V1 -->
+  <script src="/tabs.js?v=p22a-20261025"></script>
+  <script src="/bambuddy_board.js?v=p23b-r2-20261025"></script>
+  <script src="/printer_setup.js?v=printer-target-safe-20261020"></script>
+  <script src="/web_auth.js?v=phase5b-20261020"></script>
+  <script src="/station_pairing.js?v=phase5d-20261020"></script>
+  <script src="/session_prompt.js?v=20261021"></script>
+  <script src="/share_receiver.js"></script>
+  <script src="/w3_destinations.js?v=20261022-v02"></script>
+  <script src="/pwa_register.js"></script>
+  <!-- WYLYN3D_P1S_LIGHT_UI_V1 -->
+  <!-- WYLYN3D_P1S_LIGHT_QUICK_BUTTON_V1 -->
+  <script src="/printer_light_quick.js?v=printer-target-safe-20261020"></script>
+  
+<style>
+
+/* W3_P27H_SETUP_GUIDE_READONLY_20261028 */
+.w3-init-guide{margin:14px 0 24px;border:1px solid #385271;border-radius:17px;padding:20px;background:linear-gradient(150deg,#1b2635,#131b27);color:#ecf0f9}
+.w3-init-guide h3{margin:0 0 8px;font-size:1.3rem;color:inherit}
+.w3-init-guide p{line-height:1.5}
+.w3-init-intro{color:#b9cadd;margin:0 0 13px}
+.w3-init-statuses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 13px}
+.w3-init-statuses li{border:1px solid #384a61;border-radius:11px;background:#101927;padding:12px;min-width:0}
+.w3-init-title{display:block;font-weight:700;font-size:.94rem;margin:0 0 6px}
+.w3-init-value{display:block;color:#b6c9dc;font-size:.9rem;overflow-wrap:anywhere}
+.w3-init-value[data-state=ok]{color:#84eab5}
+.w3-init-value[data-state=wait]{color:#ffde8f}
+.w3-init-value[data-state=error]{color:#f99aab}
+.w3-init-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.w3-init-guide button{background:#25384d;color:#fff;border:1px solid #4f6782;border-radius:9px;padding:10px 15px;cursor:pointer}
+.w3-init-guide button:focus-visible{outline:3px solid #79bef7;outline-offset:3px}
+.w3-init-help{margin:12px 0 0;color:#b9cadd;font-size:.93rem}
+@media(max-width:620px){.w3-init-guide{padding:14px}.w3-init-statuses{grid-template-columns:minmax(0,1fr)}.w3-init-guide button{width:100%}}
+</style>
+<script>
+
+/* W3_P27H_SETUP_GUIDE_READONLY_20261028 */
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const statuses = [
+    ['server','Serveur local'],
+    ['account','Accès administrateur'],
+    ['bambuddy','Imprimante dans Bambuddy'],
+    ['bridge','Association au Bridge'],
+    ['wave','Waveshare ESP32-S3 3.5B']
+  ];
+  const html = `
+    <h3>Première mise en service</h3>
+    <p class="w3-init-intro">Étapes de configuration sur ce serveur LOCAL. Contrôle uniquement : aucune imprimante, bobine, session ou donnée NFC modifiée par cet assistant.</p>
+    <ol class="w3-init-statuses" id="w3InitStatuses">
+      ${statuses.map(([id,title])=>`<li><span class="w3-init-title">${title}</span><span class="w3-init-value" id="w3Init-${id}" data-state="wait">Vérification…</span></li>`).join('')}
+    </ol>
+    <div class="w3-init-actions"><button type="button" id="w3InitRefresh">Actualiser ces étapes</button><span class="w3-init-value" id="w3InitChecked" role="status" aria-live="polite">Prêt pour vérification.</span></div>
+    <p class="w3-init-help">La sélection d'une imprimante ci-dessous ne change pas encore le <code>printer_id</code> du Bridge. Avant les commandes d'impression, il faudra enregistrer une imprimante dans Bambuddy puis valider son association au Bridge. Le Waveshare sera associé dans une étape distincte, avec son serveur local.</p>`;
+  function set(id, state, message) {
+    const el = $('w3Init-'+id);
+    if (el) { el.dataset.state=state; el.textContent=message; }
+  }
+  async function get(path) {
+    try {
+      const r=await fetch(path,{method:'GET',cache:'no-store',credentials:'same-origin',headers:{Accept:'application/json'}});
+      if (!r.ok) return {status:r.status};
+      return {status:r.status,body:await r.json()};
+    } catch (_) { return {status:0}; }
+  }
+  let busy=false;
+  async function refresh() {
+    if (busy) return;
+    busy=true;
+    const btn=$('w3InitRefresh'); if(btn) btn.disabled=true;
+    try {
+      const [server,account,printers]=await Promise.all([
+        get('/api/health'),get('/api/auth/web/session'),get('/api/w3/printers')
+      ]);
+      set('server',server.status===200?'ok':'error',server.status===200?'Bridge accessible sur ce serveur local.':'Bridge non joignable : contrôler la passerelle HTTPS.');
+      set('account',account.status===200?'ok':'wait',account.status===200?'Session administrateur active.':'Connecte-toi avec le compte de ce serveur.');
+      if(printers.status===401 || printers.status===403){
+        set('bambuddy','wait','Connecte-toi pour consulter les imprimantes.');
+        set('bridge','wait','Association non vérifiée (session requise).');
+      } else if(printers.status!==200 || !printers.body || !Array.isArray(printers.body.printers)){
+        set('bambuddy','error','Liste Bambuddy indisponible : aucune modification effectuée.');
+        set('bridge','wait','Association non vérifiable.');
+      } else {
+        const found=printers.body.printers.filter(p=>Number.isInteger(Number(p.id))&&Number(p.id)>0);
+        const id=Number(printers.body.bridge_default_printer_id);
+        set('bambuddy',found.length?'ok':'wait',found.length?`${found.length} imprimante(s) répertoriée(s) dans Bambuddy.`:'Aucune imprimante enregistrée dans Bambuddy.');
+        const associated=id>0 && found.some(p=>Number(p.id)===id);
+        set('bridge',associated?'ok':'wait',associated?`Bridge associé à l'imprimante n° ${id}.`:'Bridge sans imprimante associée : impression non prête.');
+      }
+      set('wave','wait','À valider sur le matériel 3.5B. Aucun Waveshare testé par cet assistant.');
+      const checked=$('w3InitChecked');if(checked)checked.textContent='État mis à jour (lecture seule).';
+    } finally {busy=false;if(btn)btn.disabled=false;}
+  }
+  function boot() {
+    const parent=$('wylynSettingsPanel');
+    if(!parent || $('w3InitGuide'))return;
+    const el=document.createElement('section');
+    el.className='w3-init-guide'; el.id='w3InitGuide';
+    el.setAttribute('aria-label','Première mise en service');
+    el.innerHTML=html;
+    parent.insertBefore(el,parent.firstChild);
+    $('w3InitRefresh').addEventListener('click',refresh);
+    window.addEventListener('w3:web-auth-changed',refresh);
+    refresh();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+  else boot();
+})();
+</script>
+
+</body>
+</html>

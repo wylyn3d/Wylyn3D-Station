@@ -1,0 +1,82 @@
+/* W3 Web auth 5A: isolated, responsive, no overrides of existing W3 navigation. */
+.w3-web-auth {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 1px solid rgba(135,164,185,.38);
+  border-radius: 12px;
+  background: rgba(16,36,52,.32);
+}
+.w3-web-auth h3 { margin: 0 0 .5rem; }
+.w3-web-auth label { display: block; margin: .8rem 0 .25rem; }
+.w3-web-auth input { display: block; width: 100%; box-sizing: border-box; max-width: 28rem; }
+.w3-web-auth button { margin: .8rem .5rem 0 0; min-height: 40px; }
+.w3-web-auth .w3-auth-warning {
+  padding: .65rem .75rem;
+  border-left: 3px solid #e7b45e;
+  background: rgba(231,180,94,.1);
+  border-radius: 5px;
+  font-size: .92rem;
+}
+.w3-web-auth .w3-auth-message { overflow-wrap: anywhere; }
+.w3-web-auth .w3-auth-message[data-error="true"] { color: #ffb1b1; }
+.w3-web-auth [hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .w3-web-auth { padding: .8rem; margin-bottom: 1rem; }
+  .w3-web-auth button { width: 100%; margin-right: 0; }
+}
+
+/* W3 5B: isolation stricte contre les regles globales form/label/input. */
+#w3WebAuthPanel, #w3WebAuthPanel * { box-sizing: border-box; }
+#w3WebAuthPanel { min-width: 0; max-width: 100%; overflow: hidden; }
+#w3WebAuthPanel #w3WebAuthLogin:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: .45rem !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap !important;
+}
+#w3WebAuthPanel #w3WebAuthLogin label {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: .3rem 0 0 !important;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+#w3WebAuthPanel #w3WebAuthLogin input {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: .7rem .8rem !important;
+  flex: none !important;
+}
+#w3WebAuthPanel #w3WebAuthLogin button,
+#w3WebAuthPanel #w3WebAuthLogged button,
+#w3WebAuthPanel #w3WebAuthRefresh {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  flex: none !important;
+  margin: .7rem 0 0 !important;
+}
+#w3WebAuthPanel [hidden] { display: none !important; }
+
+/* Phase 5F: choix de la durée de session sur mobile */
+#w3WebAuthPanel #w3WebAuthDays {
+  width:100% !important; max-width:100% !important; min-width:0 !important;
+  min-height:44px; padding:.65rem .7rem; border-radius:8px;
+  display:block !important; margin:0 !important;
+  background:#172330; color:#f4f7fb; border:1px solid rgba(161,181,200,.65);
+  font:inherit;
+}

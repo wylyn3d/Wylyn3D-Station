@@ -1,0 +1,685 @@
+/* WYLYN3D_APP_TABS_V1 */
+
+body {
+  padding-bottom: 92px;
+}
+
+.wylyn-app-nav {
+  position: sticky;
+  top: 86px;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding: 8px 18px;
+  background: rgba(13, 24, 34, 0.93);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+}
+
+.wylyn-app-nav-button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  min-height: 58px;
+  padding: 8px 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.wylyn-app-nav-button.active {
+  background: rgba(51, 153, 255, 0.16);
+  border-color: rgba(90, 177, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(90, 177, 255, 0.12);
+}
+
+.wylyn-app-nav-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.wylyn-app-nav-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 0.85em;
+}
+
+main.layout > [data-wylyn-tab][hidden] {
+  display: none !important;
+}
+
+#makerworldMobilePanel.wylyn-tab-active {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.wylyn-settings-panel {
+  grid-column: 1 / -1;
+}
+
+.wylyn-settings-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wylyn-settings-head h2 {
+  margin: 4px 0 8px;
+}
+
+.wylyn-settings-head p {
+  margin: 0;
+  opacity: 0.78;
+}
+
+.wylyn-settings-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  font-weight: 900;
+  opacity: 0.65;
+}
+
+.wylyn-settings-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wylyn-settings-item {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.wylyn-settings-item span,
+.wylyn-settings-item strong {
+  display: block;
+}
+
+.wylyn-settings-item span {
+  font-size: 0.82rem;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+
+.wylyn-settings-note {
+  margin: 18px 0 0;
+  opacity: 0.72;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: 94px;
+  }
+
+  .wylyn-app-nav {
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 1000;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 7px;
+    gap: 4px;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  }
+
+  .wylyn-app-nav-button {
+    min-height: 58px;
+    padding: 6px 4px;
+    gap: 3px;
+    flex-direction: column;
+    border-radius: 13px;
+  }
+
+  .wylyn-app-nav-icon {
+    font-size: 1.18rem;
+  }
+
+  .wylyn-app-nav-label {
+    font-size: 0.72rem;
+  }
+
+  .wylyn-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wylyn-settings-head {
+    flex-direction: column;
+  }
+}
+
+/* WYLYN3D_FLOATING_CONTROLS_ABOVE_NAV_V1
+ *
+ * La barre de navigation mobile occupe le bas de l'écran.
+ * On conserve les contrôles existants intacts et on ne change
+ * que leur position visuelle.
+ */
+@media (max-width: 760px) {
+  #wylyn3dCameraQuickButtonV2,
+  #wylyn3dPrintSettingsButtonV1 {
+    bottom:
+      max(
+        90px,
+        calc(env(safe-area-inset-bottom, 0px) + 86px)
+      ) !important;
+  }
+
+  /*
+   * Le dock "Prochaine étape" est lui aussi un élément fixed
+   * historique. Il doit se placer au-dessus de la nouvelle nav.
+   */
+  #wylyn3dMobileNextActionDockV1 {
+    bottom:
+      max(
+        90px,
+        calc(env(safe-area-inset-bottom, 0px) + 86px)
+      ) !important;
+  }
+
+  /*
+   * Quand le dock "Prochaine étape" est réellement visible,
+   * caméra ET réglages montent d'un cran pour ne pas le recouvrir.
+   * Chrome Android/PWA supporte :has().
+   */
+  body:has(
+    #wylyn3dMobileNextActionDockV1[style*="display: grid"]
+  ) #wylyn3dCameraQuickButtonV2,
+  body:has(
+    #wylyn3dMobileNextActionDockV1[style*="display: grid"]
+  ) #wylyn3dPrintSettingsButtonV1 {
+    bottom:
+      max(
+        180px,
+        calc(env(safe-area-inset-bottom, 0px) + 176px)
+      ) !important;
+  }
+}
+
+/* WYLYN3D_MODELS_PRINT_SEPARATION_CSS_V1 */
+
+.wylyn-print-workflow-panel {
+  grid-column: 1 / -1;
+}
+
+.wylyn-print-workflow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wylyn-print-workflow-head h2 {
+  margin: 4px 0 7px;
+}
+
+.wylyn-print-workflow-head p {
+  margin: 0;
+  opacity: .76;
+}
+
+.wylyn-print-workflow-kicker {
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  opacity: .62;
+}
+
+.wylyn-print-back-button {
+  flex: 0 0 auto;
+}
+
+.wylyn-print-workflow-mount {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.wylyn-print-workflow-empty {
+  padding: 16px;
+  border: 1px dashed rgba(255,255,255,.17);
+  border-radius: 14px;
+  opacity: .7;
+  line-height: 1.45;
+}
+
+#makerworldImportBox {
+  margin-top: 0 !important;
+}
+
+.wylyn-continue-print-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.wylyn-print-mw-info-grid {
+  width: 100%;
+  margin-top: 0 !important;
+}
+
+@media (max-width: 760px) {
+  .wylyn-print-workflow-head {
+    flex-direction: column;
+  }
+
+  .wylyn-print-back-button {
+    width: 100%;
+  }
+}
+
+/* WYLYN3D_COMPACT_PRINT_UI_CSS_V1 */
+
+.wylyn-collapse-toggle {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wylyn-collapse-title {
+  font-weight: 850;
+}
+
+.wylyn-collapse-chevron {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: .76;
+}
+
+.wylyn-collapsible-card > .wylyn-collapse-toggle {
+  margin-bottom: 10px;
+}
+
+.wylyn-collapsible-card >
+.wylyn-collapse-toggle.is-collapsed {
+  margin-bottom: 0;
+}
+
+.queue-card .card-title + .wylyn-collapse-toggle {
+  margin-top: 8px;
+}
+
+#makerworldRecentImports[hidden],
+#queueList[hidden] {
+  display: none !important;
+}
+
+
+/* WYLYN3D_PRINTER_CONTROLS_ABOVE_TABS_V1
+ *
+ * La navigation mobile reste toujours accessible pendant
+ * une impression. Le panneau Pause/Reprendre/STOP et son
+ * bouton réduit sont placés juste au-dessus des onglets.
+ */
+@media (max-width: 760px) {
+  #wylyn3dEmergencyControlsV1,
+  #wylyn3dEmergencyMiniV2 {
+    bottom:
+      max(
+        92px,
+        calc(
+          env(safe-area-inset-bottom, 0px)
+          + 88px
+        )
+      ) !important;
+  }
+}
+
+
+/* WYLYN3D_FLOATING_TOOLS_ABOVE_CONTROLS_V1
+ *
+ * Pendant une impression, les anciens scripts masquent
+ * volontairement Caméra et Réglages d’impression.
+ * Sur mobile, on les réaffiche au-dessus du panneau
+ * Pause/Reprendre/STOP, sans toucher à leurs actions.
+ */
+@media (max-width: 760px) {
+  body:has(
+    #wylyn3dEmergencyControlsV1[
+      style*="display: flex"
+    ]:not(
+      .wylyn-emergency-user-collapsed-v2
+    ):not(
+      .wylyn-emergency-terminal-hidden-v3
+    )
+  ) #wylyn3dCameraQuickButtonV2,
+
+  body:has(
+    #wylyn3dEmergencyControlsV1[
+      style*="display: flex"
+    ]:not(
+      .wylyn-emergency-user-collapsed-v2
+    ):not(
+      .wylyn-emergency-terminal-hidden-v3
+    )
+  ) #wylyn3dPrintSettingsButtonV1 {
+    display: inline-flex !important;
+
+    bottom:
+      max(
+        276px,
+        calc(
+          env(safe-area-inset-bottom, 0px)
+          + 272px
+        )
+      ) !important;
+  }
+}
+
+/* WYLYN3D_DESKTOP_FLOATING_TOOLS_V1
+ * Regroupement compact des outils flottants sur PC.
+ * Les règles mobiles validées restent intactes.
+ */
+@media (min-width: 761px) {
+  #wylyn3dMobileNextActionDockV1 {
+    display: none !important;
+  }
+
+  #wylyn3dPrintSettingsButtonV1,
+  #wylyn3dCameraQuickButtonV2,
+  #wylyn3dEmergencyMiniV2 {
+    top: auto !important;
+    bottom: 18px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #wylyn3dPrintSettingsButtonV1 {
+    left: auto !important;
+    right: 250px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 190px !important;
+    white-space: nowrap !important;
+  }
+
+  #wylyn3dCameraQuickButtonV2 {
+    left: auto !important;
+    right: 82px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 156px !important;
+    white-space: nowrap !important;
+  }
+
+  #wylyn3dEmergencyMiniV2 {
+    left: auto !important;
+    right: 18px !important;
+  }
+}
+
+/* WYLYN3D_DESKTOP_PRINT_CONTROLS_LAYOUT_V2
+ * Rangée basse : paramètres, caméra et mini-imprimante.
+ * Rangée supérieure : panneau Pause / STOP.
+ * PC uniquement : la disposition mobile reste inchangée.
+ */
+@media (min-width: 761px) {
+  #wylyn3dEmergencyControlsV1 {
+    bottom: 100px !important;
+  }
+
+  body:has(
+    #wylyn3dEmergencyControlsV1[style*="display: flex"]
+      :not(.wylyn-emergency-user-collapsed-v2)
+      :not(.wylyn-emergency-terminal-hidden-v3)
+  ) #wylyn3dCameraQuickButtonV2,
+  body:has(
+    #wylyn3dEmergencyControlsV1[style*="display: flex"]
+      :not(.wylyn-emergency-user-collapsed-v2)
+      :not(.wylyn-emergency-terminal-hidden-v3)
+  ) #wylyn3dPrintSettingsButtonV1 {
+    display: inline-flex !important;
+  }
+
+  #wylyn3dPrintSettingsButtonV1 {
+    right: 250px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 270px !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+
+/* WYLYN3D_BAMBU_STUDIO_HANDOFF_CSS_V1 */
+#wylyn3dActiveQueueCardV1 {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  grid-column: 1 / -1 !important;
+  justify-self: stretch !important;
+  overflow-wrap: anywhere;
+}
+
+#wylyn3dActiveQueueCardV1 * {
+  min-width: 0;
+}
+
+#wylyn3dActiveQueueCardV1.wylyn3d-handoff-focus-v1 {
+  animation: wylyn3d-handoff-focus-v1 2.4s ease;
+}
+
+@keyframes wylyn3d-handoff-focus-v1 {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(18, 199, 90, 0);
+  }
+
+  25%, 70% {
+    box-shadow:
+      0 0 0 3px rgba(18, 199, 90, 0.42),
+      0 0 32px rgba(18, 199, 90, 0.25);
+  }
+}
+
+/* Les capsules ne doivent jamais recouvrir une modale. */
+body:has(#historyModal.open)
+#wylyn3dPrintSettingsButtonV1,
+body:has(#historyModal.open)
+#wylyn3dCameraQuickButtonV2,
+body:has(.wylyn-print-confirm-overlay:not([hidden]))
+#wylyn3dPrintSettingsButtonV1,
+body:has(.wylyn-print-confirm-overlay:not([hidden]))
+#wylyn3dCameraQuickButtonV2 {
+  display: none !important;
+}
+
+
+/* W3 mobile fix 2026-10-20 : 5 onglets sur UNE rangée. */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .wylyn-app-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 5px;
+    bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+  .wylyn-app-nav-button {min-width:0; min-height:57px; padding:6px 1px;gap:3px;}
+  .wylyn-app-nav-label {font-size: clamp(.58rem, 2.8vw, .7rem);line-height:1.1;overflow-wrap:normal;letter-spacing:-.02em;}
+  .wylyn-app-nav-icon {font-size:1.12rem;}
+  /* W3 restore mobile controls : l'ancien masquage global en dehors
+     d'Impression faisait disparaître Caméra / Lumière / Paramètres.
+     Les rendre disponibles sur tous les onglets, compacts et placés
+     au-dessus des cinq onglets, sans toucher à leurs handlers JS. */
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dCameraQuickButtonV2,
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dPrintSettingsButtonV1 {
+    bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + 84px)) !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    border-radius: 999px;
+  }
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dPrintSettingsButtonV1 {
+    left: 10px !important;
+    right: auto !important;
+  }
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dCameraQuickButtonV2 {
+    right: 10px !important;
+    left: auto !important;
+  }
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dP1sLightQuickButtonV1 {
+    right: 10px !important;
+    left: auto !important;
+    bottom: max(144px, calc(env(safe-area-inset-bottom, 0px) + 140px)) !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    border-radius: 999px;
+  }
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dCameraQuickButtonV2 .wylyn-camera-quick-label-v2,
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dP1sLightQuickButtonV1 .wylyn-light-quick-label-v1,
+  body:not([data-wylyn-current-tab="prints"]) #wylyn3dPrintSettingsButtonV1 [data-wylyn-settings-label] {
+    display: none !important;
+  }
+}
+
+/* W3_P22A_MOBILE_PRINT_TOOLS_TOGGLE_20261025
+ * On S25/mobile, one accessible button folds the existing Camera,
+ * Printer settings and Light shortcuts. STOP/Pause remain independent.
+ * Never changes the visibility of printer emergency controls.
+ */
+#w3MobilePrinterToolsToggle { display: none; }
+@media (max-width: 760px) {
+  #w3MobilePrinterToolsToggle {
+    display: inline-flex;
+    position: fixed;
+    z-index: 9105;
+    left: 10px;
+    right: auto;
+    bottom: max(148px, calc(env(safe-area-inset-bottom, 0px) + 144px));
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(170, 187, 205, .7);
+    color: #fff;
+    background: rgba(28, 40, 51, .96);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  body.w3-p22a-tools-hidden #w3MobilePrinterToolsToggle {
+    bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + 84px));
+    background: rgba(22, 56, 80, .95);
+    font-size: 21px;
+  }
+  #w3MobilePrinterToolsToggle:focus-visible {
+    outline: 3px solid #94d0ff;
+    outline-offset: 2px;
+  }
+  /* Higher priority than existing inline display decisions and the
+   * global 'controls on every tab' layout; dynamic buttons included. */
+  body.w3-p22a-tools-hidden #wylyn3dCameraQuickButtonV2,
+  body.w3-p22a-tools-hidden #wylyn3dPrintSettingsButtonV1,
+  body.w3-p22a-tools-hidden #wylyn3dP1sLightQuickButtonV1 {
+    display: none !important;
+    pointer-events: none !important;
+  }
+}
+
+
+/* WYLYN3D P26Z — navigation bureau en flux normal (LAB ONLY).
+ * La barre sticky recouvrait les cartes pendant le scroll.
+ * On conserve la barre fixe basse sur les vrais ecrans mobiles <=760px.
+ */
+@media (min-width: 761px) {
+  .wylyn-app-nav {
+    position: relative;
+    top: auto;
+    z-index: 1;
+    max-width: 1400px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 14px;
+  }
+  .wylyn-app-nav-button { min-width: 0; min-height: 54px; }
+
+  /* Capsules de commandes conservees, mais allegees, alignees en bas.
+     La marge basse reserve une zone pour atteindre les derniers champs. */
+  body { padding-bottom: 132px; }
+  #wylyn3dPrintSettingsButtonV1,
+  #wylyn3dCameraQuickButtonV2,
+  #wylyn3dP1sLightQuickButtonV1 {
+    top: auto !important;
+    bottom: 12px !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #wylyn3dPrintSettingsButtonV1 {
+    left: auto !important;
+    right: 202px !important;
+    max-width: 260px !important;
+  }
+  #wylyn3dCameraQuickButtonV2 {
+    left: auto !important;
+    right: 77px !important;
+    max-width: 116px !important;
+  }
+  #wylyn3dP1sLightQuickButtonV1 {
+    left: auto !important;
+    right: 12px !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+  #wylyn3dP1sLightQuickButtonV1 .wylyn-light-quick-label-v1 {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+}

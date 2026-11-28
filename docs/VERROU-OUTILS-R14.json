@@ -1,0 +1,266 @@
+{
+  "status": "upstream package metadata; local SDK hashes not independently measured",
+  "source": "https://github.com/espressif/arduino-esp32/blob/94afccf35fb1e401facddbcf9e13bcf7c76a31d8/package/package_esp32_index.template.json",
+  "source_blob_sha": "f37aef07bf0eb925f76c71045d66a5adfa1c0256",
+  "platform_version": "3.3.12",
+  "toolsDependencies": [
+    {
+      "packager": "esp32",
+      "name": "esp32-arduino-libs",
+      "version": "idf-release_v5.5-b774170f-v3"
+    },
+    {
+      "packager": "esp32",
+      "name": "xtensa-esp-elf-gcc",
+      "version": "esp-14.2.0_20260121"
+    },
+    {
+      "packager": "esp32",
+      "name": "xtensa-esp-elf-gdb",
+      "version": "17.1_20260402"
+    },
+    {
+      "packager": "esp32",
+      "name": "riscv32-esp-elf-gcc",
+      "version": "esp-14.2.0_20260121"
+    },
+    {
+      "packager": "esp32",
+      "name": "riscv32-esp-elf-gdb",
+      "version": "17.1_20260402"
+    },
+    {
+      "packager": "esp32",
+      "name": "openocd-esp32",
+      "version": "v0.12.0-esp32-20260424"
+    },
+    {
+      "packager": "esp32",
+      "name": "esptool_py",
+      "version": "5.3.1"
+    },
+    {
+      "packager": "esp32",
+      "name": "mkspiffs",
+      "version": "0.2.3"
+    },
+    {
+      "packager": "esp32",
+      "name": "mklittlefs",
+      "version": "4.0.2-db0513a"
+    },
+    {
+      "packager": "arduino",
+      "name": "dfu-util",
+      "version": "0.11.0-arduino5"
+    }
+  ],
+  "tools": [
+    {
+      "name": "esp32-arduino-libs",
+      "version": "idf-release_v5.5-b774170f-v3",
+      "systems": [
+        {
+          "host": "x86_64-mingw32",
+          "url": "https://github.com/espressif/esp32-arduino-lib-builder/releases/download/idf-release_v5.5/esp32-arduino-libs-idf-release_v5.5-b774170f-v3.zip",
+          "archiveFileName": "esp32-arduino-libs-idf-release_v5.5-b774170f-v3.zip",
+          "checksum": "SHA-256:6650b01ec53cb746cc0e6c7d92b31bffb256617bce552d86e6b24d20dc836121",
+          "size": "665945664"
+        },
+        {
+          "host": "x86_64-pc-linux-gnu",
+          "url": "https://github.com/espressif/esp32-arduino-lib-builder/releases/download/idf-release_v5.5/esp32-arduino-libs-idf-release_v5.5-b774170f-v3.zip",
+          "archiveFileName": "esp32-arduino-libs-idf-release_v5.5-b774170f-v3.zip",
+          "checksum": "SHA-256:6650b01ec53cb746cc0e6c7d92b31bffb256617bce552d86e6b24d20dc836121",
+          "size": "665945664"
+        }
+      ]
+    },
+    {
+      "name": "xtensa-esp-elf-gcc",
+      "version": "esp-14.2.0_20260121",
+      "systems": [
+        {
+          "host": "x86_64-pc-linux-gnu",
+          "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.gz",
+          "archiveFileName": "xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.gz",
+          "checksum": "SHA-256:4e090a6cbf1ff7769684d9a248c9b8bdbe4c0ada098adda54b4c67a91449afa7",
+          "size": "334265784"
+        },
+        {
+          "host": "x86_64-mingw32",
+          "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+          "archiveFileName": "xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+          "checksum": "SHA-256:82cbe0353c2e7c96acc8755c854aaa2d93d346c6a378fc692e60b3912c560108",
+          "size": "413859845"
+        }
+      ]
+    }
+  ],
+  "distribution_index": {
+    "source": "https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+    "git_blob_sha": "b3325781b813ec0b4dbc7cccc1913f53aa685004",
+    "platform": {
+      "version": "3.3.12",
+      "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32-core-3.3.12.zip",
+      "checksum": "SHA-256:87401004f279a206781e368b66098a8383b7cf87cce7811a6afd0163503fa78f",
+      "size": "51102895",
+      "toolsDependencies": [
+        {
+          "packager": "esp32",
+          "name": "esp-x32",
+          "version": "2601"
+        },
+        {
+          "packager": "esp32",
+          "name": "xtensa-esp-elf-gdb",
+          "version": "17.1_20260402"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp-rv32",
+          "version": "2601"
+        },
+        {
+          "packager": "esp32",
+          "name": "riscv32-esp-elf-gdb",
+          "version": "17.1_20260402"
+        },
+        {
+          "packager": "esp32",
+          "name": "openocd-esp32",
+          "version": "v0.12.0-esp32-20260424"
+        },
+        {
+          "packager": "esp32",
+          "name": "esptool_py",
+          "version": "5.3.1"
+        },
+        {
+          "packager": "esp32",
+          "name": "mkspiffs",
+          "version": "0.2.3"
+        },
+        {
+          "packager": "esp32",
+          "name": "mklittlefs",
+          "version": "4.0.2-db0513a"
+        },
+        {
+          "packager": "arduino",
+          "name": "dfu-util",
+          "version": "0.11.0-arduino5"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32c3-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32c5-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32c6-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32h2-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32p4-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32p4_es-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32s2-libs",
+          "version": "3.3.12"
+        },
+        {
+          "packager": "esp32",
+          "name": "esp32s3-libs",
+          "version": "3.3.12"
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "esp-x32",
+        "version": "2601",
+        "systems": [
+          {
+            "host": "x86_64-pc-linux-gnu",
+            "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.gz",
+            "archiveFileName": "xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.gz",
+            "checksum": "SHA-256:4e090a6cbf1ff7769684d9a248c9b8bdbe4c0ada098adda54b4c67a91449afa7",
+            "size": "334265784"
+          },
+          {
+            "host": "x86_64-mingw32",
+            "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+            "archiveFileName": "xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+            "checksum": "SHA-256:82cbe0353c2e7c96acc8755c854aaa2d93d346c6a378fc692e60b3912c560108",
+            "size": "413859845"
+          }
+        ]
+      },
+      {
+        "name": "esptool_py",
+        "version": "5.3.1",
+        "systems": [
+          {
+            "host": "x86_64-pc-linux-gnu",
+            "url": "https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-linux-amd64.tar.gz",
+            "archiveFileName": "esptool-v5.3.1-linux-amd64.tar.gz",
+            "checksum": "SHA-256:e9cc641f8e4a0b644b52836d7a6b59f3c6d3261213c5ccc41f8f3c3035d06aa4",
+            "size": "83577947"
+          },
+          {
+            "host": "x86_64-mingw32",
+            "url": "https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-windows-amd64.zip",
+            "archiveFileName": "esptool-v5.3.1-windows-amd64.zip",
+            "checksum": "SHA-256:2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3",
+            "size": "63962426"
+          }
+        ]
+      },
+      {
+        "name": "esp32s3-libs",
+        "version": "3.3.12",
+        "systems": [
+          {
+            "host": "x86_64-mingw32",
+            "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32s3-libs-3.3.12.zip",
+            "archiveFileName": "esp32s3-libs-3.3.12.zip",
+            "checksum": "SHA-256:08f4e7292fee97dc011dc64e3c670a9a4e83a6b52a604c4b9b18ab2885cdd092",
+            "size": 91711095
+          },
+          {
+            "host": "x86_64-pc-linux-gnu",
+            "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32s3-libs-3.3.12.zip",
+            "archiveFileName": "esp32s3-libs-3.3.12.zip",
+            "checksum": "SHA-256:08f4e7292fee97dc011dc64e3c670a9a4e83a6b52a604c4b9b18ab2885cdd092",
+            "size": 91711095
+          }
+        ]
+      }
+    ],
+    "evidence": "GitHub CI run 46157732361 installed platform 3.3.12, esp-x32@2601 and esp32s3-libs@3.3.12; installed Windows historical package hashes not yet measured",
+    "note": "Published package index takes precedence over source template for installation; packaging differs."
+  }
+}

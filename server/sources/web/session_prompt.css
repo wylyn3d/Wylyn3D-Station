@@ -1,0 +1,45 @@
+/* W3: authentication alert that cannot hide under floating buttons/navigation. */
+#w3-session-overlay[hidden] {display:none !important}
+#w3-session-overlay, #w3-session-overlay * {box-sizing:border-box}
+#w3-session-overlay {
+  position:fixed !important; inset:0 !important;
+  z-index:2147483000 !important;
+  background:rgba(3,8,16,.91);
+  display:flex !important; align-items:center; justify-content:center;
+  overflow-y:auto; padding:calc(1rem + env(safe-area-inset-top,0px))
+    1rem calc(1rem + env(safe-area-inset-bottom,0px));
+}
+.w3-session-locked {overflow:hidden !important}
+#w3-session-overlay .w3-session-dialog {
+  width:min(100%,450px); max-height:100%; overflow-y:auto;
+  background:#171f2c; color:#fff;
+  border:2px solid #f25b62; border-radius:14px;
+  box-shadow:0 6px 36px rgba(0,0,0,.7); padding:1.15rem;
+  font-size:1rem; line-height:1.45;
+}
+#w3-session-overlay #w3SessionHeading {
+  font-size:clamp(1.45rem,5.5vw,2rem) !important;
+  line-height:1.2; color:#ff858d !important;
+  margin:0 0 .7rem !important;
+}
+#w3-session-overlay .w3-session-reason {font-weight:650; margin:.35rem 0 .65rem}
+#w3-session-overlay .w3-session-hint {font-size:.87rem; color:#bfcede; margin:0 0 .8rem}
+#w3-session-overlay #w3SessionQuickLogin {display:flex !important; flex-direction:column !important; gap:.35rem !important}
+#w3-session-overlay label {display:block !important; width:100% !important; font-weight:600; margin:.3rem 0 0 !important}
+#w3-session-overlay input, #w3-session-overlay select {
+  display:block !important; width:100% !important; min-width:0 !important;
+  font:inherit !important; min-height:46px !important;
+  color:#fff !important; background:#0e1520 !important;
+  border:1px solid #7c91a8 !important; border-radius:8px !important;
+  padding:.6rem .7rem !important; margin:0 !important;
+}
+#w3-session-overlay button {
+  display:block !important; width:100% !important; white-space:normal !important;
+  min-height:48px !important; margin:.75rem 0 0 !important;
+  border:0 !important; border-radius:9px !important;
+  font-weight:700 !important; font-size:1rem !important;
+  color:#fff !important; background:#bb333d !important; padding:.65rem !important;
+}
+#w3-session-overlay .w3-session-secondary {background:#35455c !important; margin-top:.5rem !important}
+#w3-session-overlay #w3SessionError {color:#ffb0b2; font-weight:650; margin:.5rem 0 0}
+@media (max-height:680px) {#w3-session-overlay {align-items:flex-start}}
