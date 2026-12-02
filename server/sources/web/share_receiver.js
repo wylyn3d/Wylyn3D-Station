@@ -7,8 +7,11 @@
       const host = parsed.hostname.toLowerCase();
 
       if (
-        host !== "makerworld.com" &&
-        !host.endsWith(".makerworld.com")
+        parsed.protocol !== "https:" ||
+        (
+          host !== "makerworld.com" &&
+          !host.endsWith(".makerworld.com")
+        )
       ) {
         return "";
       }
@@ -23,7 +26,9 @@
   function consumeSharedUrl() {
     const params = new URLSearchParams(location.search);
     const shared = normaliseMakerWorld(
-      params.get("makerworld_share") || ""
+      params.get("makerworld_url") ||
+      params.get("makerworld_share") ||
+      ""
     );
 
     if (!shared) {
@@ -77,4 +82,3 @@
     consumeSharedUrl();
   }
 })();
-
