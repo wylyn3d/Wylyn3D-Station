@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wylyn3D — Réglages</title>
+  <style>
+    body{font:15px system-ui,sans-serif;max-width:620px;margin:40px auto;padding:0 20px;background:#111820;color:#f4f7fb}
+    label{display:block;font-weight:700;margin-bottom:8px}
+    input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #394452;background:#18212b;color:inherit}
+    button{margin-top:14px;padding:10px 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+    .note{color:#aeb8c7;line-height:1.5}.ok{color:#55d58a;min-height:1.5em}
+  </style>
+</head>
+<body>
+  <h1>Wylyn3D</h1>
+  <p class="note">Indique l’adresse de ton Wylyn3D Station. Le clic droit MakerWorld ouvrira cette adresse et lancera automatiquement l’analyse du modèle.</p>
+  <label for="baseUrl">Adresse de Wylyn3D</label>
+  <input id="baseUrl" type="url" placeholder="https://192.168.1.182:19443">
+  <button id="save" type="button">Enregistrer</button>
+  <p id="status" class="ok" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>
