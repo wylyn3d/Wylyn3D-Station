@@ -130,7 +130,7 @@
     const selected = validTab(tab) ? tab : "spools";
     const scrollTop = options.scrollTop === true;
     const remember = options.remember !== false;
-    document.querySelectorAll(\`[${ITEM_ATTR}]\`).forEach((element) => {
+    document.querySelectorAll(`[${ITEM_ATTR}]`).forEach((element) => {
       const active = element.getAttribute(ITEM_ATTR) === selected;
       element.classList.toggle(ACTIVE_CLASS, active);
       element.hidden = !active;
