@@ -15,9 +15,9 @@
 >
 > - **MakerWorld :** le fonctionnement a été corrigé et vérifié sur la station de développement, mais cette mise à jour n'est pas encore intégrée à ce dépôt public ni à l'installateur distribué ici. La version publique actuelle ne doit donc pas être considérée comme à jour pour MakerWorld.
 > - **Extension navigateur :** l'extension utilisée avec la version corrigée doit encore être intégrée au paquet de distribution et documentée avant la prochaine publication.
-> - **Pipelines Bambuddy / lancement de travaux :** l'intégration native est encore en développement et n'est pas prête pour une utilisation publique. Ne pas considérer cette fonction comme disponible ou validée.
+> - **Pipelines Bambuddy :** la version de développement sait exploiter un pipeline créé dans Bambuddy. La version publique R16.5.2 ne doit toutefois pas être considérée comme contenant cette intégration mise à jour. Pour les prérequis d'utilisation, voir [Prérequis des pipelines Bambuddy](docs/PREREQUIS-PIPELINES-BAMBUDDY.md).
 >
-> Les fonctions de pesée et de NFC mentionnées ci-dessous correspondent aux validations indiquées pour le matériel de référence. Cet avertissement ne signifie pas que MakerWorld est en panne sur la version de développement mise à jour : il signale uniquement que les correctifs ne sont pas encore publiés ici.
+> Cet avertissement ne signifie pas que MakerWorld ou les pipelines sont en panne sur la version de développement mise à jour : il signale que le dépôt et le paquet publics sont en retard sur cette version.
 
 ## R16.5.2 — première préversion
 
@@ -67,6 +67,7 @@ Les 13 pièces de cette révision n'ont pas été réimprimées ni validées en 
 - [Notices des composants tiers](THIRD_PARTY_NOTICES.md)
 - [Versions et empreintes des outils](docs/VERROU-OUTILS-R14.json)
 - [Reconstruction du firmware et reliaison LGPL sans flash](docs/RECONSTRUIRE-R14-LINUX.md)
+- [Prérequis des pipelines Bambuddy](docs/PREREQUIS-PIPELINES-BAMBUDDY.md)
 
 Les sources de référence du firmware sont dans `firmware/`, celles du serveur dans `server/`, celles de l'assistant Windows dans `installer/windows/`. Le paquet de sources du firmware et les instructions de reconstruction accompagnent la préversion. La reconstruction et la reliaison du core modifié ont été démontrées avec les outils officiels ; la provenance exhaustive du SDK précompilé et la version exacte d'esp_diagnostics ne sont pas établies. Le dépôt ne contient pas les images Docker.
 
