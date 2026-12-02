@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Wylyn3D — Envoyer vers Wylyn3D",
+  "version": "1.4.1",
+  "description": "Envoie un modèle MakerWorld vers Wylyn3D depuis le menu contextuel du navigateur.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://makerworld.com/*",
+    "*://*.makerworld.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Wylyn3D"
+  }
+}
