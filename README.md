@@ -6,6 +6,19 @@
 
 **Station de pesée et de gestion des bobines pour l'impression 3D, avec double identification NFC et intégration Bambuddy.**
 
+
+
+> [!WARNING]
+> **État de la version publique — mise à jour en cours**
+>
+> Le dépôt public et son installateur ne correspondent pas encore à la version actuellement utilisée sur la station de développement.
+>
+> - **MakerWorld :** le fonctionnement a été corrigé et vérifié sur la station de développement, mais cette mise à jour n'est pas encore intégrée à ce dépôt public ni à l'installateur distribué ici. La version publique actuelle ne doit donc pas être considérée comme à jour pour MakerWorld.
+> - **Extension navigateur :** l'extension utilisée avec la version corrigée doit encore être intégrée au paquet de distribution et documentée avant la prochaine publication.
+> - **Pipelines Bambuddy / lancement de travaux :** l'intégration native est encore en développement et n'est pas prête pour une utilisation publique. Ne pas considérer cette fonction comme disponible ou validée.
+>
+> Les fonctions de pesée et de NFC mentionnées ci-dessous correspondent aux validations indiquées pour le matériel de référence. Cet avertissement ne signifie pas que MakerWorld est en panne sur la version de développement mise à jour : il signale uniquement que les correctifs ne sont pas encore publiés ici.
+
 ## R16.5.2 — première préversion
 
 Une installation neuve a été réalisée et filmée le 28 novembre 2026. Les fonctions de pesée et NFC ont été validées sur le matériel de référence. Les autres configurations restent à qualifier.
