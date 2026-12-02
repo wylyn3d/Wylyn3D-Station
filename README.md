@@ -14,7 +14,7 @@
 > Le dépôt public et son installateur ne correspondent pas encore à la version actuellement utilisée sur la station de développement.
 >
 > - **MakerWorld :** le fonctionnement a été corrigé et vérifié sur la station de développement, mais cette mise à jour n'est pas encore intégrée à ce dépôt public ni à l'installateur distribué ici. La version publique actuelle ne doit donc pas être considérée comme à jour pour MakerWorld.
-> - **Extension navigateur :** l'extension utilisée avec la version corrigée doit encore être intégrée au paquet de distribution et documentée avant la prochaine publication.
+> - **Extension navigateur :** les sources de Wylyn3D MakerWorld Direct **v1.4.1** sont maintenant présentes dans [`server/sources/web/makerworld-extension/`](server/sources/web/makerworld-extension/). L'archive de l'extension et son intégration au paquet d'installation public restent à publier.
 > - **Pipelines Bambuddy :** la version de développement sait exploiter un pipeline créé dans Bambuddy. La version publique R16.5.2 ne doit toutefois pas être considérée comme contenant cette intégration mise à jour. Pour les prérequis d'utilisation, voir [Prérequis des pipelines Bambuddy](docs/PREREQUIS-PIPELINES-BAMBUDDY.md).
 >
 > Cet avertissement ne signifie pas que MakerWorld ou les pipelines sont en panne sur la version de développement mise à jour : il signale que le dépôt et le paquet publics sont en retard sur cette version.
